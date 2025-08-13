@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quarterly Earnings – Interactive RevealJS Deck</title>
+
+    <!-- RevealJS core CSS (v5) -->
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@5/dist/reveal.css" />
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@5/dist/theme/black.css" id="theme" />
+
+    <!-- Code highlight styles -->
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@5/plugin/highlight/zenburn.css" />
+
+    <style>
+      /* Simple brand tweaks */
+      .reveal .title-accent { letter-spacing: .04em; font-weight: 800; }
+      .reveal .tag { font-size: .55em; padding: .25em .5em; border-radius: 999px; background: rgba(255,255,255,.12); }
+      .reveal .metric { display:inline-block; padding:.6rem 1rem; border-radius:1rem; background: rgba(255,255,255,.1); }
+      .reveal .footer { position: fixed; left: 1.2rem; right: 1.2rem; bottom: .6rem; font-size: .55em; opacity:.7; display:flex; justify-content:space-between; }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- Title -->
+        <section>
+          <h2 class="title-accent">Quarterly Earnings Report</h2>
+          <p class="fragment">Modern, interactive presentation for stakeholders</p>
+          <p class="fragment">Built with <strong>RevealJS</strong></p>
+          <p style="margin-top: 1.2rem">
+            <span class="tag">Technical Consultant</span>
+            &nbsp;•&nbsp; <span class="tag">Financial Institution</span>
+          </p>
+          <p style="margin-top: 1.2rem"><small>Contact: <strong>22ds3000188@ds.study.iitm.ac.in</strong></small></p>
+          <aside class="notes">
+            Welcome the audience. Mention this deck is interactive:
+            use space/arrow keys, press <b>F</b> for fullscreen, <b>S</b> for speaker view, and <b>ESC</b> for the slide overview.
+          </aside>
+        </section>
+
+        <!-- Markdown slide (at least one) -->
+        <section data-markdown>
+          <textarea data-template>
+# Agenda
+- **Performance Overview** *(Revenue, EPS, Margins)*
+- **Segment Highlights**
+- **Guidance & Outlook**
+- **Risk & Sensitivity**
+- **Q&A**
+
+> Tip: Use the arrow keys or press **O** for the overview grid.
+
+*Prepared by: 22ds3000188@ds.study.iitm.ac.in*
+          </textarea>
+          <aside class="notes">
+            Keep this slide brief. Set expectations for timing and invite questions for the Q&A section.
+          </aside>
+        </section>
+
+        <!-- Key Metrics with fragments (animated reveals) -->
+        <section>
+          <h3>Key Metrics (Q over Q)</h3>
+          <p class="metric fragment">Revenue: <strong>$8.4B</strong> <small>(+6.2%)</small></p>
+          <p class="metric fragment">Operating Margin: <strong>21.5%</strong> <small>(+90 bps)</small></p>
+          <p class="metric fragment">EPS (Diluted): <strong>$2.31</strong> <small>(+8.1%)</small></p>
+          <p class="metric fragment">Free Cash Flow: <strong>$1.02B</strong> <small>(+12.4%)</small></p>
+          <aside class="notes">
+            Use the fragments to pace delivery. Call out what drove each movement (pricing, FX, mix, or cost discipline).
+          </aside>
+        </section>
+
+        <!-- Financial formulas (Math plugin) -->
+        <section>
+          <h3>Financial Math</h3>
+          <p>EPS formula:</p>
+          <p>\[ \mathrm{EPS} = \frac{\text{Net Income} - \text{Preferred Dividends}}{\text{Weighted Avg. Shares}} \]</p>
+          <p class="fragment">CAGR (Revenue):</p>
+          <p class="fragment">\[ \mathrm{CAGR} = \left(\frac{\text{Revenue}_{t}}{\text{Revenue}_{0}}\right)^{\tfrac{1}{t}} - 1 \]</p>
+          <p class="fragment">NPV (project cash flows):</p>
+          <p class="fragment">\[ \mathrm{NPV} = \sum_{k=0}^{n} \frac{CF_k}{(1+r)^k} \]</p>
+          <aside class="notes">
+            Keep rate assumptions visible on the next slide. Invite questions if attendees want to see sensitivity.
+          </aside>
+        </section>
+
+        <!-- Code sample with syntax highlighting -->
+        <section>
+          <h3>Analyst Toolkit Snippet</h3>
+          <pre><code class="language-python">from typing import List
+
+def cagr(first: float, last: float, years: float) -> float:
+    """Compound annual growth rate."""
+    return (last / first) ** (1/years) - 1
+
+revenue = [6.7e9, 7.2e9, 7.9e9, 8.4e9]  # yearly
+years = len(revenue) - 1
+rate = cagr(revenue[0], revenue[-1], years)
+print(f"Revenue CAGR: {rate:.2%}")
+</code></pre>
+          <aside class="notes">
+            Call out that this mirrors the formula shown earlier and can be reproduced in Python/Excel/Power BI.
+          </aside>
+        </section>
+
+        <!-- Sensitivity with fragments -->
+        <section>
+          <h3>EPS Sensitivity (Fragments)</h3>
+          <ul>
+            <li class="fragment">Share count ±1% → EPS ∓1%</li>
+            <li class="fragment">Net income ±$100M → EPS ±$0.12</li>
+            <li class="fragment">Tax rate +100 bps → EPS −$0.03</li>
+          </ul>
+          <aside class="notes">
+            Use audience prompts: "Which lever do we control most directly this quarter?"
+          </aside>
+        </section>
+
+        <!-- Credits / Links -->
+        <section>
+          <h3>Resources & Next Steps</h3>
+          <ul>
+            <li>Deck source: <code>index.html</code> (RevealJS)</li>
+            <li>Publish: GitHub Pages → <em>Settings ▸ Pages ▸ Deploy from Branch</em></li>
+            <li>Presenter tools: Press <kbd>S</kbd> for speaker view</li>
+          </ul>
+          <p style="margin-top:1rem"><small>Contact: <strong>22ds3000188@ds.study.iitm.ac.in</strong></small></p>
+          <aside class="notes">
+            Remind team where the live URL is hosted and how to regenerate assets if content changes.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Quarterly Earnings</span>
+      <span>22ds3000188@ds.study.iitm.ac.in</span>
+    </div>
+
+    <!-- RevealJS core + plugins -->
+    <script src="https://unpkg.com/reveal.js@5/dist/reveal.js"></script>
+    <script src="https://unpkg.com/reveal.js@5/plugin/markdown/markdown.js"></script>
+    <script src="https://unpkg.com/reveal.js@5/plugin/notes/notes.js"></script>
+    <script src="https://unpkg.com/reveal.js@5/plugin/highlight/highlight.js"></script>
+    <script src="https://unpkg.com/reveal.js@5/plugin/math/math.js"></script>
+
+    <script>
+      // Initialize Reveal
+      Reveal.initialize({
+        hash: true,
+        slideNumber: 'c/t',
+        transition: 'fade',
+        plugins: [ RevealMarkdown, RevealNotes, RevealHighlight, RevealMath.KaTeX ],
+        // Optional: enable fragments-by-default animations to be smoother
+        fragments: true,
+        // Math plugin (KaTeX) options
+        math: {
+          // KaTeX is bundled with the plugin via CDN
+          // You can override options here if needed
+        }
+      });
+    </script>
+  </body>
+</html>
